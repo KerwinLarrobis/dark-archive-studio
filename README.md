@@ -4,13 +4,16 @@
 
 Studio transforms a structured brief and an unordered collection of photographs and clips into a narrated vertical documentary. The engineering challenge is to identify relevant visual evidence, allocate limited screen time, preserve photographic context, synchronize edits to speech, and validate the finished film on modest desktop hardware.
 
+**[Live Engineering Showcase](https://kerwinlarrobis.github.io/dark-archive-studio/)** · [System architecture](#architecture) · [Setup and execution](#setup)
+
 ## Demonstration
 
-![Standalone Engineering exhibit](docs/engineering-preview.png)
+![Original three-case Engineering exhibit](docs/engineering-preview.png)
 
-- Open the Engineering exhibit at `/?engineering` in Studio or build its standalone static version below.
+- [Explore the live interactive showcase](https://kerwinlarrobis.github.io/dark-archive-studio/) with the original Isdal Woman, Tylenol Murders and Radium Girls case selector, production observations, rankings and recorded timeline.
+- All measurements and editorial decisions come from the original production studies. The public exhibit includes one cleared historic photograph and labels media awaiting redistribution permission. The frame scrubber and timeline playback inspect the recorded edit without the restricted films.
 - Explore the [fictional production brief](examples/station.brief.json) and its [authoring guide](docs/production-brief.md).
-- The repository contains no production films, photographs, narration, music recordings or models. The media-free exhibit explains the architecture and recorded performance observations.
+- The repository contains no production film or audio recordings, private archives, model weights or personal configurations. See [showcase provenance and integration](docs/showcase.md).
 
 ## Architecture
 
@@ -76,7 +79,7 @@ Import a brief, attach rights-cleared photos or clips with source annotations, r
 npm run build:showcase -w @dark-archive/web
 ```
 
-Serve the generated `artifacts/showcase-shell` directory using a static server and open `showcase.html`. This entry excludes the production API and its content security policy disables network connections.
+Serve the generated `artifacts/showcase-shell` directory using a static server and open `showcase.html`. This entry excludes the production API and its content security policy disables network connections. For another website, download the portable build from the [Engineering showcase release](https://github.com/KerwinLarrobis/dark-archive-studio/releases/tag/showcase-v1), extract it into a static directory and link to its `index.html`.
 
 ## Testing
 

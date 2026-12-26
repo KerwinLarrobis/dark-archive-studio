@@ -336,7 +336,97 @@
   .engineering section nav button { padding-block: 6px; }
 }
 
-.release-diagram { border: 1px solid var(--rule); padding: 28px; width: 100%; }
-.release-diagram div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); padding: 15px 0; }
-.release-diagram strong { color: var(--gold); }
-.release-diagram span { text-align: right; }
+/* Rights-restricted sources keep the original photo and player geometry. */
+.engineering .source-withheld {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #9e9e91;
+  background: #161715;
+  border: 1px solid #ffffff20;
+  font: 9px/1.25 Consolas, monospace;
+  overflow: hidden;
+}
+.engineering .rank .source-withheld {
+  width: 46px;
+  height: 34px;
+  background: #161715;
+}
+.engineering .layers .source-withheld {
+  width: 110px;
+  height: 70px;
+  margin-bottom: 6px;
+  font-size: 11px;
+}
+.engineering .light .source-withheld-large {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  padding: 12px;
+  border: 1px solid #ffffff26;
+  background: #151614;
+  font: 12px/1.45 "Segoe UI", sans-serif;
+}
+.engineering .source-withheld-large strong {
+  color: var(--gold);
+  font: clamp(20px, 2vw, 30px)/1.2 Georgia, serif;
+  margin-bottom: 5px;
+}
+.engineering .light i { pointer-events: none; }
+.engineering .film-withheld {
+  width: min(100%, 38vh);
+  aspect-ratio: 9/16;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(165deg,#191b18,#090a09);
+  border: 1px solid var(--rule);
+  box-shadow: 0 24px 60px #0008;
+  text-align: center;
+  overflow: hidden;
+}
+.engineering .cut .film-withheld { width: min(100%,41svh); }
+.engineering .film-withheld-body { width: 100%; padding: clamp(12px,2vw,24px); }
+.engineering .film-withheld-body strong {
+  display: block;
+  margin: .7em 0;
+  font: normal clamp(22px,2vw,34px)/1.06 "Baskerville Old Face", Georgia, serif;
+}
+.engineering .film-withheld-body p {
+  margin: .7em auto;
+  color: #b8b9af;
+  font: 13px/1.4 "Segoe UI",sans-serif;
+}
+.engineering .film-withheld-body a,.engineering .film-withheld-body button {
+  display: inline-block;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  margin-top: 10px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.engineering .film-frame-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  border-block: 1px solid var(--rule);
+  padding: 10px 0;
+  color: var(--gold);
+  font: 11px/1.3 Consolas,monospace;
+}
+.engineering .media-credit { font-size: 12px; }
+.engineering a:focus-visible,.engineering button:focus-visible,.engineering input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (min-width: 801px) {
+  .engineering .rank .source-withheld { height: clamp(23px,3.1svh,34px); }
+}
+@media (min-width: 801px) and (max-height: 820px) {
+  .engineering .rank .source-withheld { height: 22px; }
+}
+@media (max-width: 800px) {
+  .engineering .opening .film-withheld { width: min(70%, 32vh); }
+  .engineering .film-withheld,.engineering .cut .film-withheld { min-width: min(240px,100%); }
+  .engineering .film-withheld-body p { font-size: 12px; }
+}
