@@ -1,0 +1,32 @@
+[
+  {
+    "file": "SourceSans3-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/6ff242b93a9b863cbe55a27630e0d2d26bcc11de/TTF/SourceSans3-Regular.ttf",
+    "sha256": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f"
+  },
+  {
+    "file": "SourceSans3-Semibold.ttf",
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/6ff242b93a9b863cbe55a27630e0d2d26bcc11de/TTF/SourceSans3-Semibold.ttf",
+    "sha256": "a3f4f8dcf343a8f24dc61951de93f3ba1558b15cd250ba24af8a40e957081b7d"
+  },
+  {
+    "file": "source-sans-OFL.txt",
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-sans/6ff242b93a9b863cbe55a27630e0d2d26bcc11de/LICENSE.md",
+    "sha256": "56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328"
+  },
+  {
+    "file": "LibreBaskerville-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/impallari/Libre-Baskerville/9852edf75ece3af500a5ec61245f94788c3d4633/fonts/ttf/LibreBaskerville-Regular.ttf",
+    "sha256": "df9fddf43dbd7de435c316b86a52b3d6b3ad2f6fb2ed3f6fd8bdc1835f30eec1"
+  },
+  {
+    "file": "LibreBaskerville-Italic.ttf",
+    "url": "https://raw.githubusercontent.com/impallari/Libre-Baskerville/9852edf75ece3af500a5ec61245f94788c3d4633/fonts/ttf/LibreBaskerville-Italic.ttf",
+    "sha256": "82d05fab9a1c07f4eb4bc891fb0043a74fba1bed27ea919f61d94dbc5b54a4f6"
+  },
+  {
+    "file": "Libre-Baskerville-OFL.txt",
+    "url": "https://raw.githubusercontent.com/impallari/Libre-Baskerville/9852edf75ece3af500a5ec61245f94788c3d4633/OFL.txt",
+    "sha256": "28f6979946897ff9d8771ce4949e6c51fbfee99c29f31a93ffa575171ac37622"
+  }
+]

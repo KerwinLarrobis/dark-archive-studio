@@ -1,0 +1,32 @@
+{
+  "name": "@dark-archive/server",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "node ../../scripts/write-build-info.mjs server && tsx watch src/index.ts",
+    "build": "node ../../scripts/write-build-info.mjs server && tsup src/index.ts --format esm --sourcemap",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@dark-archive/shared": "file:../../packages/shared",
+    "@huggingface/transformers": "4.3.2",
+    "@seepine/edge-tts": "^1.4.0",
+    "archiver": "^8.0.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "mime-types": "^3.0.1",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/express": "^5.0.3",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^24.7.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

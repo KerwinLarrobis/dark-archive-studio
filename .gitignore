@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/
+artifacts/
+.studio-venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+*.log
+*.tmp
+apps/*/src/generated/build-info.ts
+apps/web/public/

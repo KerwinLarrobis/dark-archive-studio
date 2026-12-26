@@ -1,0 +1,342 @@
+.engineering {
+  background: #141514;
+  color: #eeeae0;
+  font:
+    16px/1.52 "Segoe UI",
+    sans-serif;
+  --gold: #e2bf87;
+  --rule: #ffffff35;
+  --edge: max(6vw, (100vw - 1280px)/2);
+}
+.engineering header,
+.engineering .opening,
+.engineering section {
+  padding-inline: var(--edge);
+}
+.engineering header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  z-index: 1;
+  letter-spacing: 0.17em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.engineering a {
+  color: inherit;
+  text-decoration: none;
+}
+.engineering header a {
+  font: 20px Georgia;
+  letter-spacing: 0.12em;
+}
+.engineering .opening {
+  min-height: 94svh;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  padding-block: 105px 70px;
+  background:
+    linear-gradient(90deg, #111310b8, transparent),
+    linear-gradient(0deg, #141514, transparent 65%),
+    linear-gradient(var(--shade, transparent), var(--shade, transparent)),
+    var(--archive) center/cover;
+}
+.engineering video {
+  display: block;
+  width: min(100%, 38vh);
+  aspect-ratio: 9/16;
+  background: black;
+  justify-self: center;
+  box-shadow: 0 24px 60px #0008;
+}
+.engineering h1,
+.engineering h2,
+.engineering h3,
+.engineering blockquote {
+  font:
+    normal clamp(44px, 5.6vw, 98px)/1.02 "Baskerville Old Face",
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.35em 0 0.7em;
+}
+.engineering h1 {
+  font-size: clamp(60px, 9.2vw, 162px);
+  line-height: 0.91;
+  margin: 0.26em 0;
+}
+.engineering em,
+.engineering small,
+.engineering .spoken,
+.engineering button[aria-pressed="true"] {
+  color: var(--gold);
+}
+.engineering small {
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.engineering p {
+  color: #c7c6be;
+  max-width: 58ch;
+  margin: 1em 0 1.55em;
+}
+.engineering .opening p {
+  font-size: clamp(17px, 1.42vw, 22px);
+  max-width: 43ch;
+  color: #eeeae0;
+}
+.engineering div > a,
+.engineering section > a {
+  display: inline-block;
+  border-bottom: 1px solid var(--gold);
+  padding: 8px 0;
+}
+.engineering section {
+  padding-block: 8vw;
+  border-top: 1px solid var(--rule);
+}
+.engineering #cut {
+  background: #20211f;
+}
+.engineering .bench,
+.engineering .cut {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6vw;
+}
+.engineering .cut {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.engineering .cut video {
+  width: min(100%, 44vh);
+}
+.engineering h3,
+.engineering blockquote {
+  font-size: clamp(30px, 3.2vw, 54px);
+  margin: 0.6em 0;
+}
+.engineering blockquote {
+  font-style: italic;
+  max-width: 38ch;
+  min-height: 2.2em;
+}
+.engineering nav,
+.engineering .layers {
+  display: flex;
+  gap: 1.4em;
+  flex-wrap: wrap;
+}
+.engineering button {
+  border: 0;
+  background: none;
+  color: #b6b6ae;
+  padding: 9px 0;
+  font-size: 15px;
+  border-bottom: 1px solid transparent;
+}
+.engineering button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.engineering .light {
+  display: grid;
+  place-items: center;
+  background: #090a09;
+  height: 50vh;
+}
+.engineering .light div {
+  position: relative;
+}
+.engineering .light img {
+  width: 100%;
+  display: block;
+}
+.engineering i {
+  position: absolute;
+  border: 2px solid #ffd08c;
+  box-shadow: 0 0 2px black;
+}
+.engineering .rank {
+  display: grid;
+  grid-template-columns: 46px 24px 1fr 76px;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  font:
+    14px Consolas,
+    monospace;
+  padding: 4px;
+}
+.engineering .rank img {
+  width: 46px;
+  height: 34px;
+  object-fit: cover;
+}
+.engineering .rank span,
+.engineering b {
+  display: block;
+  height: 4px;
+  background: #ffffff18;
+}
+.engineering b {
+  background: currentColor;
+}
+.engineering details {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0;
+}
+.engineering summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+.engineering input {
+  width: 100%;
+  accent-color: var(--gold);
+  padding: 0;
+}
+.engineering .layers img {
+  display: block;
+  width: 110px;
+  height: 70px;
+  object-fit: contain;
+  background: #111;
+  margin-bottom: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .engineering button {
+    transition:
+      color 0.18s,
+      border-color 0.18s;
+  }
+  .engineering b {
+    transition: width 0.3s;
+  }
+}
+@media (max-width: 800px) {
+  .engineering .opening,
+  .engineering .bench,
+  .engineering .cut {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .engineering header a {
+    font-size: 15px;
+  }
+  .engineering header {
+    font-size: 10px;
+  }
+  .engineering .opening {
+    background-position: 45% center;
+    padding-bottom: 36px;
+  }
+  .engineering .opening video {
+    width: min(70%, 32vh);
+  }
+  .engineering section {
+    padding-block: 66px;
+  }
+  .engineering nav {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .engineering button {
+    font-size: 14px;
+  }
+  .engineering .light {
+    height: 42vh;
+  }
+  .engineering .light div {
+    max-width: 100%;
+    max-height: 42vh;
+  }
+  .engineering .light img {
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.engineering .case-picker {
+  gap: clamp(14px, 2vw, 30px);
+  justify-content: flex-start;
+}
+.engineering .case-picker button {
+  font:
+    15px Georgia,
+    serif;
+  color: #e2dfd7;
+  min-height: 44px;
+}
+.engineering .case-picker button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.engineering #archive nav,
+.engineering #cut nav {
+  row-gap: 0;
+}
+@media (max-width: 430px) {
+  .engineering .case-picker button {
+    font-size: 14px;
+  }
+}
+
+.engineering .opening[data-dim="true"] {
+  --shade: #11131066;
+}
+@media (max-width: 800px) {
+  .engineering .opening[data-dim="true"] {
+    --shade: #11131099;
+  }
+}
+
+@media (min-width: 801px) {
+  .engineering .opening {
+    min-height: 100svh;
+    padding-block: max(84px, 10svh) 5svh;
+  }
+  .engineering h1 { font-size: clamp(64px, min(9.2vw, 15svh), 162px); }
+  .engineering section { padding-block: clamp(24px, 4svh, 68px); }
+  .engineering h2 {
+    font-size: clamp(44px, min(5.6vw, 7svh), 90px);
+    margin-block: .18em .38em;
+  }
+  .engineering h3, .engineering blockquote {
+    font-size: clamp(30px, min(3.2vw, 4.4svh), 54px);
+    margin-block: .32em;
+  }
+  .engineering blockquote { min-height: 0; }
+  .engineering section p { margin-block: .55em; }
+  .engineering .cut video { width: min(100%, 41svh); }
+  .engineering #archive { --photo-height: clamp(192px, 32svh, 465px); }
+  .engineering .light { height: calc(var(--photo-height) + 2svh); }
+  .engineering #archive { padding-block: clamp(16px, 2svh, 56px); }
+  .engineering #archive p { margin-block: .3em; }
+  .engineering .rank { padding-block: clamp(1px, .23svh, 4px); }
+  .engineering .rank img { height: clamp(23px, 3.1svh, 34px); }
+  .engineering details { padding-block: 10px; }
+}
+
+@media (min-width: 801px) and (max-height: 820px) {
+  .engineering #cut { padding-block: 2svh; }
+  .engineering #archive { --photo-height: 27svh; padding-block: 2svh; }
+  .engineering #archive .bench { line-height: 1.36; }
+  .engineering .rank { padding-block: 1px; }
+  .engineering .rank img { height: 22px; }
+  .engineering #archive > a { padding-block: 4px; }
+  .engineering #archive details { padding-block: 5px; }
+  .engineering #cut p { margin-block: .4em; }
+  .engineering section nav button { padding-block: 6px; }
+}
+
+.release-diagram { border: 1px solid var(--rule); padding: 28px; width: 100%; }
+.release-diagram div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); padding: 15px 0; }
+.release-diagram strong { color: var(--gold); }
+.release-diagram span { text-align: right; }

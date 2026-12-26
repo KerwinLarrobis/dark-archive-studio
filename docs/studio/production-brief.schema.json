@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "publishing": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[^<>\\r\\n]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "pattern": "^[^<>]+$"
+        },
+        "hashtags": {
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^#[\\p{L}\\p{N}_]+$"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "hashtags"
+      ],
+      "additionalProperties": false
+    },
+    "story": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hook": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "background": {
+          "type": "string",
+          "minLength": 1
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "entities": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "place",
+                  "object",
+                  "event",
+                  "date"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "context": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "context"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sources": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "supports": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "url",
+              "title",
+              "supports"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "uncertainties": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "title",
+        "background"
+      ],
+      "additionalProperties": false
+    },
+    "direction": {
+      "default": {
+        "atmosphere": "Archival documentary",
+        "emotionalArc": "Follow the supplied beats",
+        "music": "Approved score",
+        "ambience": "Approved soundtrack",
+        "soundEffects": "off"
+      },
+      "type": "object",
+      "properties": {
+        "atmosphere": {
+          "type": "string",
+          "minLength": 1
+        },
+        "emotionalArc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "music": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ambience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "soundEffects": {
+          "type": "string",
+          "enum": [
+            "off",
+            "restrained"
+          ]
+        }
+      },
+      "required": [
+        "atmosphere",
+        "emotionalArc",
+        "music",
+        "ambience",
+        "soundEffects"
+      ],
+      "additionalProperties": false
+    },
+    "beats": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "callbackTo": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "context",
+              "introduction",
+              "development",
+              "escalation",
+              "revelation",
+              "explanation",
+              "aftermath",
+              "resolution",
+              "unresolved"
+            ]
+          },
+          "emotion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pacing": {
+            "default": "measured",
+            "type": "string",
+            "enum": [
+              "urgent",
+              "measured",
+              "hold"
+            ]
+          },
+          "visualSubjects": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entityRefs": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  }
+                },
+                "period": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9999
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9999
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "emphasis": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "composition": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "preserve",
+              "detail",
+              "still",
+              "pan"
+            ]
+          },
+          "audioIntent": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "narration",
+          "purpose",
+          "emotion",
+          "visualSubjects"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "story",
+    "beats"
+  ],
+  "additionalProperties": false
+}

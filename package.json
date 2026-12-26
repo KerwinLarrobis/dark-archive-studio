@@ -1,0 +1,29 @@
+{
+  "name": "dark-archive-automator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first documentary-horror Shorts workflow app.",
+  "packageManager": "npm@11.8.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @dark-archive/shared && concurrently -n server,web -c magenta,cyan \"npm run dev -w @dark-archive/server\" \"npm run dev -w @dark-archive/web\"",
+    "build": "npm run build -w @dark-archive/shared && npm run build -w @dark-archive/server && npm run build -w @dark-archive/web",
+    "start": "npm run start -w @dark-archive/server",
+    "studio:setup": "tsx scripts/studio-setup.mts",
+    "test:studio": "node --import tsx --test tests/studio.test.mts tests/studio-editorial.test.mts tests/studio-intelligence.test.mts tests/studio-audio.test.mts",
+    "typecheck:studio": "tsc --noEmit -p packages/shared/tsconfig.json && tsc -p apps/server/tsconfig.studio.json && tsc --noEmit -p apps/web/tsconfig.json"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "@huggingface/transformers": {
+      "sharp": "0.35.6"
+    },
+    "ws": "8.23.4",
+    "minimatch": "11.0.27"
+  }
+}

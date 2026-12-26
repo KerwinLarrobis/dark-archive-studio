@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "tracks": [
+    {
+      "id": "dark-walk",
+      "source": {
+        "root": "remoteAudioCacheDir",
+        "relativePath": "openverse-dark-walk-isrc-usuan1100468-1400098e9e.mp3"
+      },
+      "sha256": "9844d103a492b51e02cb89daeabb6da02d0d15f2568f887913690a051a3fdec6",
+      "license": {
+        "title": "Dark Walk",
+        "artist": "Kevin MacLeod",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dark_Walk_(ISRC_USUAN1100468).mp3",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attribution": "Dark Walk by Kevin MacLeod (incompetech.com). Source: https://commons.wikimedia.org/wiki/File:Dark_Walk_(ISRC_USUAN1100468).mp3 . Licensed under Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/ . This video uses an edited excerpt, EQ, fades and volume automation.",
+        "description": "Publisher: simple piano/organ/string/synth motive with dissonances; dark, eerie, somber and unnerving.",
+        "verifiedAt": "2026-12-18"
+      },
+      "approval": "Optional user-supplied licensed recording, exact bytes required."
+    }
+  ]
+}

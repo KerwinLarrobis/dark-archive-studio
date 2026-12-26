@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/studio/**/*.ts", "src/ffprobe-static.d.ts"],
+  "compilerOptions": { "noEmit": true }
+}

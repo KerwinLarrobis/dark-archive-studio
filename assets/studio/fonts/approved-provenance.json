@@ -1,0 +1,26 @@
+{
+  "sans": {
+    "family": "Segoe UI Semilight",
+    "source": "C:\\Windows\\Fonts\\segoeuisl.ttf",
+    "sha256": "288a8e3fcd0f6090881dcc469b557f55e0a85864abe1cc24330bb4f08105f69b",
+    "note": "Windows-installed licensed font; metrics only, font files are not copied or redistributed."
+  },
+  "serif": {
+    "family": "Baskerville Old Face",
+    "source": "C:\\Windows\\Fonts\\BASKVILL.TTF",
+    "sha256": "529c972a6d5c1992c76e908255f655f98989b74b146058c90555af6d925a1715",
+    "note": "Windows-installed licensed font; metrics only, font files are not copied or redistributed."
+  },
+  "sansStrong": {
+    "family": "Segoe UI Semibold",
+    "source": "C:\\Windows\\Fonts\\seguisb.ttf",
+    "sha256": "6c3fd894b19950b10c34bf64069ef821eaf2f58f959146306fee5b367472e501",
+    "note": "Installed Windows font; metrics only. No font files copied."
+  },
+  "display": {
+    "family": "Franklin Gothic Demi Cond",
+    "source": "C:\\Windows\\Fonts\\FRADMCN.TTF",
+    "sha256": "4ab0f4d87991cbda91a625369e2804c4fb88969cdb1e4bd83b6bf37d07cf9cfd",
+    "note": "Existing installed Windows font; measured display advances only. No font files copied or downloaded."
+  }
+}
