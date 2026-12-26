@@ -11,9 +11,9 @@ Studio transforms a structured brief and an unordered collection of photographs 
 ![Original three-case Engineering exhibit](docs/engineering-preview.png)
 
 - [Explore the live interactive showcase](https://kerwinlarrobis.github.io/dark-archive-studio/) with the original Isdal Woman, Tylenol Murders and Radium Girls case selector, production observations, rankings and recorded timeline.
-- All measurements and editorial decisions come from the original production studies. The public exhibit includes one cleared historic photograph and labels media awaiting redistribution permission. The frame scrubber and timeline playback inspect the recorded edit without the restricted films.
+- The exhibit displays the 35 original archival photographs and all three approved films alongside their recorded measurements, detection overlays, ranking and editorial decisions. The source materials appear in their technical-analysis context; see [showcase provenance and credits](docs/showcase.md).
 - Explore the [fictional production brief](examples/station.brief.json) and its [authoring guide](docs/production-brief.md).
-- The repository contains no production film or audio recordings, private archives, model weights or personal configurations. See [showcase provenance and integration](docs/showcase.md).
+- The main source branch contains no production media library, private archives, model weights or personal configurations. The isolated showcase assets are distributed through the Pages branch and portable showcase package.
 
 ## Architecture
 
@@ -79,7 +79,7 @@ Import a brief, attach rights-cleared photos or clips with source annotations, r
 npm run build:showcase -w @dark-archive/web
 ```
 
-Serve the generated `artifacts/showcase-shell` directory using a static server and open `showcase.html`. This entry excludes the production API and its content security policy disables network connections. For another website, download the portable build from the [Engineering showcase release](https://github.com/KerwinLarrobis/dark-archive-studio/releases/tag/showcase-v1), extract it into a static directory and link to its `index.html`.
+Before building from a fresh clone, extract the three case media directories from the [Engineering showcase release](https://github.com/KerwinLarrobis/dark-archive-studio/releases/tag/showcase-v2) into `apps/web/public`. The build copies only the 41 hash-verified showcase media files. Serve the generated `artifacts/showcase-shell` directory using a static server and open `showcase.html`. This entry excludes the production API and its content security policy disables network connections. For another website, extract the portable release into a static directory and link to its `index.html`.
 
 ## Testing
 

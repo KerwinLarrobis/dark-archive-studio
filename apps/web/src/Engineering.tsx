@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { cases, type CaseStudy } from "./cases.js";
 import "./engineering.css";
-import radiumWorkshop from "./showcase-assets/radium-workshop.jpg";
 
 const stages = [
   [
@@ -41,19 +40,15 @@ const stages = [
     "A matching edit and renderer can reuse encoded picture. The Isdal replay reproduced the same final file byte for byte.",
   ],
 ];
-function clearedImage(study: CaseStudy, id: number) {
-  return study.base === "./radium-v1/" && id === 11 ? radiumWorkshop : undefined;
-}
-
-function SourceImage({ study, id, large = false }: { study: CaseStudy; id: number; large?: boolean }) {
-  const image = clearedImage(study, id);
-  if (image) {
-    return <img src={image} alt={large ? "Archive source 11. " + study.photos[10]!.caption : "Archive source 11, cleared workshop photograph"} />;
-  }
-  return <span className={"source-withheld" + (large ? " source-withheld-large" : "")} role="img"
-    aria-label={`Source ${id}: media withheld pending rights clearance`}>
-    {large ? <><strong>Source {id}</strong><span>Media withheld pending rights clearance</span></> : "Withheld"}
-  </span>;
+function Captions({ base }: { base: string }) {
+  return (
+    <track
+      kind="captions"
+      src={base + "film.vtt"}
+      srcLang="en"
+      label="English"
+    />
+  );
 }
 function bounds(r: { x: number; y: number; width: number; height: number }) {
   return {
@@ -70,7 +65,7 @@ function Archive({
   evidence: CaseStudy;
   jump: (frame: number) => void;
 }) {
-  const { shots, notes, caution } = evidence;
+  const { shots, notes, base, caution } = evidence;
   const [index, choose] = useState(0),
     [id, inspect] = useState(shots[0]!.selected),
     [mode, toggle] = useState("Objects");
@@ -109,7 +104,10 @@ function Archive({
                 width: "min(100%, calc(var(--photo-height, 42vh) * " + c.width / c.height + "))",
               }}
             >
-              <SourceImage study={evidence} id={id} large />
+              <img
+                src={base + id + ".jpg"}
+                alt={"Archive source " + id + ". " + a.caption}
+              />
               {mode === "Objects" &&
                 a.objects.map((o, i) => <i key={i} style={bounds(o.region)} />)}
               {mode === "Region" && crop && <i style={bounds(crop.region)} />}
@@ -159,7 +157,6 @@ function Archive({
             Windows OCR · {a.ocr.join(" / ") || "No readable lines"}
             {mode !== "Original" && <> · {c.width} × {c.height} px　/　Safe zoom {c.zoom}×</>}
           </p>
-          {clearedImage(evidence,id) && <p className="media-credit">Source 11 · U.S. Radium Corporation, circa 1922. Cropped archival photograph, U.S. public domain. <a href="https://commons.wikimedia.org/wiki/File:USRadiumGirls-Argonne.jpg">Source and rights ↗</a></p>}
         </div>
         <div>
           <small>CLIP　 /　 Subject similarity</small>
@@ -177,7 +174,7 @@ function Archive({
                     ?.scrollIntoView({ block: "center" });
               }}
             >
-              <SourceImage study={evidence} id={x.id} />
+              <img src={base + x.id + ".jpg"} alt="" />
               {x.id}
               <span>
                 <b
@@ -213,52 +210,69 @@ function Archive({
         </div>
       </div>
       <a href="#cut" onClick={() => jump(shot.start)}>
-        Inspect this composition ↘
+        Watch this composition ↘
       </a>
     </section>
   );
 }
 function Cut({
-  evidence, frame, seek, playing, togglePlayback,
+  player,
+  evidence,
 }: {
   evidence: CaseStudy;
-  frame: number;
-  seek: (frame: number) => void;
-  playing: boolean;
-  togglePlayback: () => void;
+  player: React.RefObject<HTMLVideoElement | null>;
 }) {
-  const { shots, notes, fps, envelope } = evidence;
+  const { shots, notes, base, fps, preview, envelope } = evidence;
   const frames = shots.at(-1)!.end;
   const scale = (600 * fps) / frames;
   const high = Math.max(...envelope.map((e) => e.value));
   const range = high - Math.min(...envelope.map((e) => e.value));
   const y = (value: number) => 6 + (30 * (high - value)) / (range || 1);
-  const time = frame / fps;
-  const index = shots.findIndex((s) => frame < s.end);
+  const [time, set] = useState(preview);
+  const frame = Math.min(frames - 1, Math.floor(time * fps + 0.0001)),
+    index = shots.findIndex((s) => frame < s.end);
   const s = shots[index]!,
     edit = evidence.edits[index]!,
     note = notes[index]!;
+  function seek(f: number) {
+    if (player.current) {
+      player.current.currentTime = f / fps;
+      set(f / fps);
+    }
+  }
+  useEffect(() => {
+    const film = player.current!;
+    let token = 0;
+    function sync() {
+      set(film.currentTime);
+      if (!film.paused) token = requestAnimationFrame(sync);
+    }
+    film.addEventListener("play", sync);
+    return () => {
+      film.removeEventListener("play", sync);
+      cancelAnimationFrame(token);
+    };
+  }, [player]);
   const point = evidence.envelope.filter((e) => e.time <= time).at(-1);
   return (
     <section id="cut">
       <small>02　 /　 Sequence planning</small>
       <h2>Follow the edit.</h2>
       <div className="cut">
-        <div className="film-withheld" aria-label="Recorded edit inspection. Film unavailable pending clearance.">
-          <div className="film-withheld-body">
-            <small>Recorded edit</small>
-            <strong>{evidence.title}</strong>
-            <p>Film unavailable pending rights clearance.</p>
-            <div className="film-frame-status">
-              <span>{time.toFixed(2)} s</span>
-              <span>Frame {frame}</span>
-            </div>
-            <p>Timeline, speech alignment and editorial decisions remain available.</p>
-            <button aria-label={playing ? "Pause recorded timeline" : "Play recorded timeline"} onClick={togglePlayback}>
-              {playing ? "Ⅱ Pause timeline" : "▶ Play timeline"}
-            </button>
-          </div>
-        </div>
+        <video
+          ref={player}
+          onPlay={() =>
+            document.querySelector<HTMLVideoElement>(".opening video")?.pause()
+          }
+          controls
+          playsInline
+          aria-label="Edit inspection"
+          preload="auto"
+          src={base + "film.mp4#t=" + preview}
+          onTimeUpdate={(e) => set(e.currentTarget.currentTime)}
+        >
+          <Captions base={base} />
+        </video>
         <div>
           <small>
             {time.toFixed(2)} s　 /　 Frame {frame}　 ·　 {s.motion}
@@ -268,7 +282,7 @@ function Cut({
           <div className="layers">
             {edit.layers.map((l) => (
               <button key={l.role + l.id} onClick={() => seek(l.frame)}>
-                <SourceImage study={evidence} id={l.id} />
+                <img src={base + l.id + ".jpg"} alt={"Source " + l.id} />
                 {l.role} · {(l.frame / fps).toFixed(1)}s
               </button>
             ))}
@@ -380,46 +394,7 @@ export default function Engineering({navigation}:{navigation?:React.ReactNode}) 
   const [selected, select] = useState(0);
   const study = cases[selected]!;
   const { base, fps } = study;
-  const lastFrame = study.shots.at(-1)!.end - 1;
-  const [frame, setFrame] = useState(Math.min(lastFrame, Math.round(study.preview * fps)));
-  const [playing, setPlaying] = useState(false);
-  const frameRef = useRef(frame);
-  function seek(target: number) {
-    setPlaying(false);
-    const next = Math.max(0, Math.min(lastFrame, Math.round(target)));
-    frameRef.current = next;
-    setFrame(next);
-  }
-  function chooseCase(index: number) {
-    const next = cases[index]!;
-    setPlaying(false);
-    frameRef.current = Math.min(next.shots.at(-1)!.end - 1, Math.round(next.preview * next.fps));
-    setFrame(frameRef.current);
-    select(index);
-  }
-  useEffect(() => {
-    if (!playing) return;
-    const start = frameRef.current;
-    const begin = performance.now();
-    let token = 0;
-    const tick = (now: number) => {
-      const next = Math.min(lastFrame, start + Math.floor((now - begin) * fps / 1000));
-      if (next !== frameRef.current) {
-        frameRef.current = next;
-        setFrame(next);
-      }
-      if (next === lastFrame) setPlaying(false);
-      else token = requestAnimationFrame(tick);
-    };
-    token = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(token);
-  }, [playing, fps, lastFrame]);
-  function togglePlayback() {
-    if (playing) { setPlaying(false); return; }
-    if (frame === lastFrame) seek(0);
-    setPlaying(true);
-  }
-  const backdrop = clearedImage(study, study.backdrop);
+  const player = useRef<HTMLVideoElement>(null);
   return (
     <main className="engineering">
       <header>
@@ -431,7 +406,7 @@ export default function Engineering({navigation}:{navigation?:React.ReactNode}) 
         data-dim={study.dimBackdrop}
         style={
           {
-            "--archive": backdrop ? "url(" + new URL(backdrop, document.baseURI).href + ")" : "linear-gradient(125deg, #242620, #141514 65%)",
+            "--archive": "url(" + new URL(base + study.backdrop + ".jpg", document.baseURI).href + ")",
           } as React.CSSProperties
         }
       >
@@ -441,7 +416,7 @@ export default function Engineering({navigation}:{navigation?:React.ReactNode}) 
               <button
                 key={item.base}
                 aria-pressed={selected === i}
-                onClick={() => chooseCase(i)}
+                onClick={() => select(i)}
               >
                 {item.title}
               </button>
@@ -459,23 +434,26 @@ export default function Engineering({navigation}:{navigation?:React.ReactNode}) 
           </p>
           <a href="#archive">Explore the photographs ↓</a>
         </div>
-        <div className="film-withheld" key={base} aria-label={study.title + " film unavailable"}>
-          <div className="film-withheld-body">
-            <small>Original production</small>
-            <strong>{study.title}</strong>
-            <p>Film unavailable pending rights clearance.</p>
-            <div className="film-frame-status"><span>{((lastFrame + 1) / fps).toFixed(2)} s</span><span>{lastFrame + 1} frames</span></div>
-            <p>{study.photos.length - (backdrop ? 1 : 0)} archival sources withheld. Explore the genuine model and editing records below.</p>
-            <a href="#cut" onClick={() => seek(0)}>Inspect recorded edit ↘</a>
-          </div>
-        </div>
+        <video
+          key={base}
+          aria-label={study.title}
+          controls
+          playsInline
+          preload="metadata"
+          src={base + "film.mp4#t=0.6"}
+          onPlay={() => player.current?.pause()}
+        >
+          <Captions base={base} />
+        </video>
       </div>
       <Archive
         key={"archive" + base}
         evidence={study}
-        jump={seek}
+        jump={(frame) => {
+          if (player.current) player.current.currentTime = frame / fps;
+        }}
       />
-      <Cut key={"cut" + base} evidence={study} frame={frame} seek={seek} playing={playing} togglePlayback={togglePlayback} />
+      <Cut key={"cut" + base} evidence={study} player={player} />
       <section>
         <small>03　 /　 Inside Studio</small>
         <h2>Where the work happens.</h2>
@@ -519,14 +497,17 @@ export default function Engineering({navigation}:{navigation?:React.ReactNode}) 
             ))}
           </div>
         </div>
-        <p>Recorded production study · {study.title}　 /　 Media availability varies with redistribution rights.</p>
+        <p>Production study · {study.title}　 /　 Technical portfolio and engineering analysis</p>
         <details>
-          <summary>Media credits and disclosure</summary>
-          <p>These are the original recorded production observations, photographic rankings, editorial choices and timing records. Unavailable sources and exports remain withheld. Timeline playback advances the recorded frame grid without reconstructing the film.</p>
-          <p>Original soundtrack: <a href={base === "./radium-v1/" ? "https://www.scottbuckley.com.au/library/undertow/" : "https://www.scottbuckley.com.au/library/intervention/"}>{study.recording}</a> by Scott Buckley, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The production applied excerpts, EQ, fades and adaptive gain. Audio recordings are unavailable in this exhibit.</p>
-          {base === "./radium-v1/" && <p>Source 11: <a href="https://www.nist.gov/image/radium-girls-work">Radium girls at work, circa 1922</a>. U.S. Radium Corporation factory; <a href="https://commons.wikimedia.org/wiki/File:USRadiumGirls-Argonne.jpg">Wikimedia Commons / U.S. public domain</a>. The displayed photograph is the original study's cropped derivative.</p>}
+          <summary>Media credits and source context</summary>
+          <p>Original production media is reproduced alongside recorded model observations, rankings, editing decisions and timelines for examination of the engineering workflow. Third-party rights remain with their respective owners.</p>
+          <p>
+            Music: {base === "./radium-v1/" ? <a href="https://www.scottbuckley.com.au/library/undertow/">Undertow</a> : <a href="https://www.scottbuckley.com.au/library/intervention/">Intervention (No Piano Melody)</a>} by Scott Buckley, released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. www.scottbuckley.com.au. Edited excerpt, EQ, fades and adaptive gain.
+          </p>
+          <p>Narration generated using <a href="https://elevenlabs.io/">ElevenLabs</a>.</p>
+          {base === "./radium-v1/" && <p>Source 11: <a href="https://www.nist.gov/image/radium-girls-work">Radium girls at work, circa 1922</a>, U.S. public domain. Original cropped derivative. Source 4 has a possible match in the <a href="https://collection.sciencemuseumgroup.org.uk/objects/co8801010/daily-herald-photograph-clock-making-photographic-print">Daily Herald collection</a>, credited to Leslie Cardew / Mirrorpix and Science Museum Group; exact rights remain unconfirmed.</p>}
+          <p>Additional archival source permissions are not fully documented. <a href="https://github.com/KerwinLarrobis/dark-archive-studio/blob/main/docs/showcase.md">Source context and credits ↗</a></p>
         </details>
-        <p><a href="https://github.com/KerwinLarrobis/dark-archive-studio">View the source repository ↗</a></p>
       </section>
     </main>
   );

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node ../../scripts/write-build-info.mjs web && vite",
     "build": "node ../../scripts/write-build-info.mjs web && vite build",
-    "build:showcase": "vite build --config vite.showcase.ts",
+    "build:showcase": "vite build --config vite.showcase.ts && node ../../scripts/copy-showcase-media.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

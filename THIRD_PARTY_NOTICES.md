@@ -1,6 +1,6 @@
 # Third-party notices
 
-The source distribution includes four SIL Open Font License font files and the single cleared archival photograph described below. Model weights, production recordings, uncleared photographs, films and proprietary font binaries are excluded.
+The main source distribution includes four SIL Open Font License font files. Model weights, the private production library and proprietary font binaries are excluded. The separate public Engineering exhibit includes the original reviewed photographs and completed films for technical portfolio analysis, with rights and source information in [showcase provenance](docs/showcase.md).
 
 | Component | License / source |
 | --- | --- |
@@ -10,7 +10,7 @@ The source distribution includes four SIL Open Font License font files and the s
 | Florence-2-base-ft | MIT, [Microsoft model](https://huggingface.co/microsoft/Florence-2-base-ft), [ONNX conversion](https://huggingface.co/onnx-community/Florence-2-base-ft/tree/e88a44eaf3791a35eae0c5a47b3dbcd36e67eb6f), separately downloaded |
 | Vosk small English 0.15 | Apache 2.0, [model directory](https://alphacephei.com/vosk/models), separately downloaded |
 | Windows OCR and approved Windows/Office fonts | Installed platform components, subject to applicable Microsoft terms |
-| Radium Girls workshop photograph | U.S. public domain, [NIST source](https://www.nist.gov/image/radium-girls-work) and [Wikimedia Commons record](https://commons.wikimedia.org/wiki/File:USRadiumGirls-Argonne.jpg). Original exhibit's cropped derivative, source 11. |
+| Radium Girls workshop photograph in the exhibit | U.S. public domain, [NIST source](https://www.nist.gov/image/radium-girls-work) and [Wikimedia Commons record](https://commons.wikimedia.org/wiki/File:USRadiumGirls-Argonne.jpg). Original exhibit's cropped derivative, source 11. |
 | FFmpeg/FFprobe | Downloaded through npm; specific binary builds may have GPL/LGPL obligations. Review their license before distributing binaries. |
 | Optional soundtrack | Catalog retains recording credit and source metadata. Obtain the recording independently under its publisher's terms. |
 | ElevenLabs and external APIs | Service terms and account authorization apply. |
